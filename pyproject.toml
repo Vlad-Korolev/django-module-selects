@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-module-selects"
-version = "1.0.1"
+version = "2.0.0"
 description = "Селекты Tom Select для Django-форм"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -42,14 +42,14 @@ Issues = "https://github.com/Vlad-Korolev/django-module-selects/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["django_modules", "django_modules.selects*"]
+include = ["django_module", "django_module.selects*"]
 namespaces = true
 
 [tool.setuptools]
 include-package-data = true
 
 [tool.setuptools.package-data]
-"django_modules.selects" = [
+"django_module.selects" = [
   "py.typed",
   "*.md",
   "**/*.md",

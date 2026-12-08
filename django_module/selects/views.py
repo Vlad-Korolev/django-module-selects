@@ -1,4 +1,4 @@
-# django_modules/selects/views.py
+# django_module/selects/views.py
 """Базовый JSON-endpoint для удалённого поиска вариантов (Tom Select)."""
 
 from django.conf import settings

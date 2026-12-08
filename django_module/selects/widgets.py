@@ -1,4 +1,4 @@
-# django_modules/selects/widgets.py
+# django_module/selects/widgets.py
 """Виджеты Tom Select для Django-форм."""
 
 from django import forms

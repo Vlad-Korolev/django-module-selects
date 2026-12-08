@@ -1,6 +1,6 @@
-# django_modules/selects/__init__.py
+# django_module/selects/__init__.py
 """Селекты на Tom Select: виджеты и JSON-endpoint для удалённого поиска."""
-__version__ = "1.0.1"
+__version__ = "2.0.0"
 
 
 from .views import SelectOptionsMixin

@@ -20,7 +20,7 @@ JSON-endpoint для удалённого поиска. Без моделей, �
 ## Состав
 
 ```text
-django_modules/selects/
+django_module/selects/
 ├── widgets.py            # SearchableSelect, SearchableMultiSelect, TagSelect
 ├── views.py              # SelectOptionsMixin
 ├── templates/            # нет: только виджет и статика
@@ -34,13 +34,13 @@ django_modules/selects/
 Установка из публичного git-репозитория (тег `v1.0.1`):
 
 ```bash
-pip install "django-module-selects @ git+https://github.com/Vlad-Korolev/django-module-selects.git@v1.0.1"
+pip install "django-module-selects @ git+https://github.com/Vlad-Korolev/django-module-selects.git@v2.0.0"
 ```
 
 Пакет самодостаточен: локальная папка и остальные модули не нужны.
 
 ```python
-INSTALLED_APPS += ["django_modules.selects"]
+INSTALLED_APPS += ["django_module.selects"]
 ```
 
 Ресурсы на странице:
@@ -62,7 +62,7 @@ Tom Select вендорится (Apache-2.0), CDN не нужен.
 ## Виджеты
 
 ```python
-from django_modules.selects import apply_searchable_select
+from django_module.selects import apply_searchable_select
 
 apply_searchable_select(
     form.fields["organization"],
@@ -109,7 +109,7 @@ GET <search_url>?q=<строка>&limit=20&parent=<pk>&selected=<pk>
 ### Endpoint
 
 ```python
-from django_modules.selects import SelectOptionsMixin
+from django_module.selects import SelectOptionsMixin
 
 class OrganizationOptionsView(SelectOptionsMixin):
     model = Organization
@@ -174,7 +174,7 @@ pytest tests/test_selects.py
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.selects...` → `django_modules.selects...`.
+Импорты: `apps.extensions.selects...` → `django_module.selects...`.
 
 Шаблонов у модуля нет: только виджеты и статика Tom Select.
 `SelectOptionsMixin` больше не зависит от `app.mixins.permissions`.
