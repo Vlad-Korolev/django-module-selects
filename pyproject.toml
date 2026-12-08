@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "django-module-selects"
-version = "1.0.0"
+version = "1.0.1"
 description = "Селекты Tom Select для Django-форм"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -35,6 +35,10 @@ dev = [
   "pytest>=8.0",
   "pytest-django>=4.8",
 ]
+
+[project.urls]
+Repository = "https://github.com/Vlad-Korolev/django-module-selects"
+Issues = "https://github.com/Vlad-Korolev/django-module-selects/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
