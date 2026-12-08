@@ -1,6 +1,6 @@
-# django_module/selects/__init__.py
+﻿# selects/__init__.py
 """Селекты на Tom Select: виджеты и JSON-endpoint для удалённого поиска."""
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 
 
 from .views import SelectOptionsMixin
@@ -20,3 +20,4 @@ __all__ = [
     "apply_searchable_multi_select",
     "apply_searchable_select",
 ]
+

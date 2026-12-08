@@ -1,4 +1,4 @@
-# django_module/selects/widgets.py
+﻿# selects/widgets.py
 """Виджеты Tom Select для Django-форм."""
 
 from django import forms
@@ -118,3 +118,4 @@ def apply_searchable_multi_select(field, **kwargs):
     widget.choices = field.choices
     field.widget = widget
     return widget
+

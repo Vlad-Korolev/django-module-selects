@@ -8,7 +8,7 @@ from django.contrib.auth.models import Group, Permission, User
 from django.core.exceptions import ImproperlyConfigured
 from django.test import RequestFactory
 
-from django_module.selects import (
+from selects import (
     SearchableMultiSelect,
     SearchableSelect,
     SelectOptionsMixin,

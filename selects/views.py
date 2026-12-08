@@ -1,4 +1,4 @@
-# django_module/selects/views.py
+﻿# selects/views.py
 """Базовый JSON-endpoint для удалённого поиска вариантов (Tom Select)."""
 
 from django.conf import settings
@@ -150,3 +150,4 @@ class SelectOptionsMixin(View):
                 self.has_more_key: has_more,
             }
         )
+

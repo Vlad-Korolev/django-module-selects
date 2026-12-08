@@ -1,7 +1,6 @@
-# selects — селекты Tom Select
+﻿# selects — селекты Tom Select
 
-
-> Самостоятельный пакет и отдельный git-репозиторий. Остальные модули не нужны.
+> Готовое к копированию Django-приложение: папка `selects/` копируется в `apps/modules/selects/`.
 
 Виджеты Django-форм на [Tom Select](https://tom-select.js.org/) и базовый
 JSON-endpoint для удалённого поиска. Без моделей, миграций и схемы.
@@ -20,7 +19,7 @@ JSON-endpoint для удалённого поиска. Без моделей, �
 ## Состав
 
 ```text
-django_module/selects/
+selects/
 ├── widgets.py            # SearchableSelect, SearchableMultiSelect, TagSelect
 ├── views.py              # SelectOptionsMixin
 ├── templates/            # нет: только виджет и статика
@@ -29,40 +28,34 @@ django_module/selects/
     └── js/selects.js     # инициализация, remote, каскад, HTMX-lifecycle
 ```
 
-## Установка
+## Копирование в проект
 
-Установка из публичного git-репозитория (тег `v1.0.1`):
+Скопируйте папку `selects/` из этого репозитория в `apps/modules/selects/`
+проекта:
 
-```bash
-pip install "django-module-selects @ git+https://github.com/Vlad-Korolev/django-module-selects.git@v2.0.0"
+```powershell
+Copy-Item -Recurse ".\selects" "D:\path\to\project\apps\modules\selects"
 ```
 
-Пакет самодостаточен: локальная папка и остальные модули не нужны.
+`apps/modules/__init__.py` — пустой файл (создайте, если его нет).
 
 ```python
-INSTALLED_APPS += ["django_module.selects"]
+INSTALLED_APPS += ["apps.modules.selects"]
 ```
 
-Ресурсы на странице:
+Импорты в проекте:
 
-```django
-{% block extra_css %}
-  <link href="{% static 'selects/tom-select/tom-select.css' %}" rel="stylesheet">
-  <link href="{% static 'selects/tom-select/tom-select.bootstrap5.css' %}" rel="stylesheet">
-{% endblock %}
-
-{% block js_app %}
-  <script src="{% static 'selects/tom-select/tom-select.complete.min.js' %}"></script>
-  <script src="{% static 'selects/js/selects.js' %}"></script>
-{% endblock %}
+```python
+from apps.modules.selects import ...
 ```
 
-Tom Select вендорится (Apache-2.0), CDN не нужен.
+`AppConfig.name` вычисляется через `__package__`, поэтому приложение работает
+по любому пути: важно, чтобы импорт и запись в `INSTALLED_APPS` совпадали.
 
 ## Виджеты
 
 ```python
-from django_module.selects import apply_searchable_select
+from apps.modules.selects import apply_searchable_select
 
 apply_searchable_select(
     form.fields["organization"],
@@ -109,7 +102,7 @@ GET <search_url>?q=<строка>&limit=20&parent=<pk>&selected=<pk>
 ### Endpoint
 
 ```python
-from django_module.selects import SelectOptionsMixin
+from apps.modules.selects import SelectOptionsMixin
 
 class OrganizationOptionsView(SelectOptionsMixin):
     model = Organization
@@ -169,18 +162,27 @@ apply_searchable_select(
 ## Тесты
 
 ```bash
+pip install -r requirements-dev.txt
 pytest tests/test_selects.py
 ```
 
 ## Миграция из `apps.extensions`
 
-Импорты: `apps.extensions.selects...` → `django_module.selects...`.
+Импорты: `apps.extensions.selects...` → `apps.modules.selects...`.
 
 Шаблонов у модуля нет: только виджеты и статика Tom Select.
 `SelectOptionsMixin` больше не зависит от `app.mixins.permissions`.
+
+## Обновление копии
+
+1. Возьмите новый тег в этом репозитории.
+2. Сравните папку модуля с копией в проекте.
+3. Перенесите изменения, сохранив локальные правки проекта.
+4. Обновите `UPSTREAM.md` в копии и прогоните тесты проекта.
 
 ## Ограничения
 
 - Django admin использует свой Select2 — расширение туда не подключается.
 - `TagSelect` пока не создаёт значения на сервере: только клиентская модель.
 - `value` обязан быть `pk`; произвольные строковые ключи не поддерживаются.
+
